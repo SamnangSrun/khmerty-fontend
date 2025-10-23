@@ -10,7 +10,7 @@ function AdminLayout() {
   const toggleSidebar = () => setSidebarOpen(!isSidebarOpen);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-black flex flex-col">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#121212] flex flex-col">
       {/* Navbar - fixed at top */}
       <Navbar />
 

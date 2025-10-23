@@ -4,6 +4,7 @@ import { config } from "../../utils/config";
 import { toast } from "react-toastify";
 import { FaEdit, FaTrash, FaPlus, FaEye, FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { Newspaper,Edit3, Eye,ChevronRight  , Trash2 } from "lucide-react";
 
 const NewsPostManagement = () => {
   const [posts, setPosts] = useState([]);
@@ -92,7 +93,7 @@ const NewsPostManagement = () => {
   };
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6  dark:bg-[#121212] min-h-screen">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -100,11 +101,16 @@ const NewsPostManagement = () => {
             Manage News Posts
           </h1>
           <Link
-            to="/admin/news-posts/create"
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            <FaPlus /> Create New Post
-          </Link>
+      to="/admin/news-posts/create"
+      className="flex items-center gap-2 rounded-full border border-gray-800 
+                 text-gray-800 dark:text-white px-4 py-2 font-medium
+                 hover:bg-[#1D3E69] hover:text-white dark:hover:bg-[#1D3E69]
+                 focus:outline-none focus:ring-2 focus:ring-[#1D3E69]
+                 transition-all duration-200"
+    >
+      Add News
+      <ChevronRight className="w-4 h-4" />
+    </Link>
         </div>
 
         {/* Filters */}
@@ -194,7 +200,7 @@ const NewsPostManagement = () => {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       Published
                     </th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <th className="px-6 py-3  text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       Actions
                     </th>
                   </tr>
@@ -203,7 +209,7 @@ const NewsPostManagement = () => {
                   {posts.map((post) => (
                     <tr
                       key={post.id}
-                      className="hover:bg-gray-50 dark:hover:bg-[#1a1a1a]"
+                      className="hover:bg-gray-50  dark:hover:bg-[#1a1a1a]"
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
@@ -249,47 +255,52 @@ const NewsPostManagement = () => {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          {/* View */}
-                          <Link
-                            to={`/news/${post.slug}`}
-                            target="_blank"
-                            className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-                            title="View post"
-                          >
-                            <FaEye size={18} />
-                          </Link>
+                        <div className="flex items-center  justify-end gap-2">
+                          
 
                           {/* Edit */}
-                          <Link
-                            to={`/admin/news-posts/edit/${post.id}`}
-                            className="text-green-600 hover:text-green-800 dark:text-green-400 dark:hover:text-green-300"
-                            title="Edit post"
-                          >
-                            <FaEdit size={18} />
-                          </Link>
+                          
+                       <Link
+  to={`/admin/news-posts/edit/${post.id}`}
+  className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-black 
+   text-green-600 hover:bg-green-200 hover:text-green-800 dark:bg-green-900 dark:text-green-400 dark:hover:bg-green-800 dark:hover:text-green-300 transition"
+  title="Edit post"
+>
+  <Edit3 size={18} />
+</Link>
 
-                          {/* Status Toggle */}
-                          <select
-                            value={post.status}
-                            onChange={(e) =>
-                              handleStatusChange(post.id, e.target.value)
-                            }
-                            className="text-xs px-2 py-1 border border-gray-300 dark:border-[#3a3a3a] rounded bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white"
-                          >
-                            <option value="draft">Draft</option>
-                            <option value="published">Published</option>
-                            <option value="archived">Archived</option>
-                          </select>
+
+                          
 
                           {/* Delete */}
                           <button
                             onClick={() => handleDelete(post.id)}
-                            className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                            className="inline-flex items-center justify-center w-9 h-9 rounded-full border hover:bg-red-200 border-black  text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
                             title="Delete post"
                           >
-                            <FaTrash size={18} />
-                          </button>
+                            <Trash2 size={18} />
+                          </button>`
+                          
+                          {/* Status Toggle */}
+                          <select
+                            value={post.status}
+                            onChange={(e) => handleStatusChange(post.id, e.target.value)}
+                            className="text-xs px-3 py-2 rounded-full border border-gray-300 dark:border-gray-700
+                                      bg-white dark:bg-[#1f1f1f] text-gray-800 dark:text-gray-100
+                                      focus:ring-2 focus:ring-green-500 focus:border-green-500
+                                      transition  duration-200 cursor-pointer shadow-sm hover:shadow-md"
+                          >
+                            <option value="draft" className="bg-white dark:bg-[#1f1f1f]">
+                              Draft
+                            </option>
+                            <option value="published" className="bg-white dark:bg-[#1f1f1f]">
+                              Published
+                            </option>
+                            <option value="archived" className="bg-white dark:bg-[#1f1f1f]">
+                              Archived
+                            </option>
+                          </select>
+`
                         </div>
                       </td>
                     </tr>

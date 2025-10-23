@@ -2,19 +2,12 @@ import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
-
+import { HelpCircle, Flag, BellRing, Send ,Settings ,Newspaper, Tag, User,  UserCheck,Home   } from "lucide-react";
 // Import your images
-import box from "../../Img/Admin/box.png";
-import book from "../../Img/Admin/book.png";
-import home from "../../Img/Admin/home.png";
-import sell from "../../Img/Admin/sell.png";
+
 import setting from "../../Img/Admin/setting.png";
 import spp from "../../Img/Admin/spp.png";
-import grow from "../../Img/Admin/grow.png";
-import boxx from "../../Img/Admin/boxx.png";
-import category from "../../Img/Admin/category.png";
 import post from "../../Img/Admin/post.png";
-import user from "../../Img/Admin/user.png";
 import notication from "../../Img/notification.png";
 
 // Reusable Dropdown Component
@@ -22,9 +15,9 @@ const Dropdown = ({ title, imgSrc, links }) => {
   const [isOpen, setOpen] = useState(false);
 
   return (
-    <div className="mb-1">
+    <div className="mb-1 dark:bg-[#212121]">
       <div
-        className="flex justify-between items-center p-3 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200"
+        className="flex justify-between items-center p-3 hover:bg-gray-100 rounded-lg  cursor-pointer transition-colors duration-200"
         onClick={() => setOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={title}
@@ -72,7 +65,7 @@ const Dropdown = ({ title, imgSrc, links }) => {
 // Main Sidebar Component
 const Sidebar = () => {
   return (
-    <div className="w-64 h-screen fixed left-0 top-0 bg-white border-r border-gray-200 p-4 flex flex-col">
+    <div className="w-64 h-screen fixed left-0 top-0 dark:bg-[#121212] bg-white border-r border-gray-200 p-4 flex flex-col">
       {/* Logo/Branding would go here */}
 
       {/* Navigation Items */}
@@ -82,13 +75,13 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-red-400  dark:bg-red-400 text-white font-medium"
+                : "hover:bg-red-400 text-white"
             }`
           }
         >
-          <img src={home} alt="Home" className="mr-3 h-5 w-5" />
-          <span>Dashboard</span>
+          <Home  />
+          <span className="ml-5">Dashboard</span>
         </NavLink>
     
         {/* User Management Link */}
@@ -97,26 +90,26 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={category} alt="User Management" className="mr-3 h-6 w-6" />
-          <span className="font-medium">News Posts </span>
+         <Newspaper/>
+          <span className="font-medium dark:text-white ml-5">News  </span>
         </NavLink>
         <NavLink
           to="/admin/news-categories"
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={category} alt="User Management" className="mr-3 h-6 w-6" />
-          <span className="font-medium">Categories </span>
+          <Tag/>
+          <span className="font-medium ml-5">Categories </span>
         </NavLink>
         {/* User Management Link */}
         <NavLink
@@ -124,13 +117,13 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={category} alt="User Management" className="mr-3 h-6 w-6" />
-          <span className="font-medium">User Management</span>
+          <UserCheck/>
+           <span className="font-medium ml-5">User </span>
         </NavLink>
 
         {/* Notifications Link */}
@@ -139,13 +132,13 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={notication} alt="Notifications" className="mr-3 h-5 w-5" />
-          <span className="font-medium">Send Notifications</span>
+          <BellRing/>
+          <span className="font-medium ml-5"> Notifications</span>
         </NavLink>
 
         {/* News Reports Link */}
@@ -154,45 +147,16 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={post} alt="News Reports" className="mr-3 h-6 w-6" />
-          <span className="font-medium">News Reports</span>
+          <Flag />
+          <span className="font-medium ml-5">News Reports</span>
         </NavLink>
 
-        <NavLink
-          to="/admin/category-management"
-          className={({ isActive }) =>
-            `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
-              isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
-            }`
-          }
-        >
-          <img
-            src={notication}
-            alt="Notication Management"
-            className="mr-3 h-5 w-5"
-          />
-          <span className="font-medium">Notication </span>
-        </NavLink>
-        <NavLink
-          to="/admin/customer-management"
-          className={({ isActive }) =>
-            `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
-              isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
-            }`
-          }
-        >
-          <img src={user} alt="Customer Management" className="mr-3 h-5 w-5" />
-          <span>User Management</span>
-        </NavLink>
+      
       </div>
 
       {/* Bottom Section - Support and Settings */}
@@ -202,26 +166,26 @@ const Sidebar = () => {
           className={({ isActive }) =>
             `flex items-center p-3 mb-2 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={spp} alt="Support" className="mr-3 h-5 w-5" />
-          <span>Support</span>
+          <HelpCircle />
+          <span className="ml-5">Support</span>
         </NavLink>
         <NavLink
           to="/admin/settings"
           className={({ isActive }) =>
             `flex items-center p-3 rounded-lg transition-colors duration-200 ${
               isActive
-                ? "bg-blue-50 text-blue-600 font-medium"
-                : "hover:bg-gray-100 text-gray-700"
+                ? "bg-blue-50 dark:bg-blue-950 text-blue-600 font-medium"
+                : "hover:bg-gray-100 hover:dark:bg-blue-950 text-gray-700"
             }`
           }
         >
-          <img src={setting} alt="Settings" className="mr-3 h-5 w-5" />
-          <span>Settings</span>
+          <Settings />
+          <span className="ml-5">Settings</span>
         </NavLink>
         <NavLink
           to="/admin/settings"

@@ -1,10 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import Black from "../../Img/Logo.png"; // Assuming the logo image path
 import CartIcon from "../../Img/Index/Navbar/card.png";
-import NotificationIcon from '../../Img/Index/Navbar/bell.png';
+import NotificationIcon from "../../Img/Index/Navbar/bell.png";
 import { useState } from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faUser, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { profileStore } from "../../store/Pfile_store"; // Assuming this is for user profile state management
 import { config } from "../../utils/config"; // Assuming this contains configuration for image paths
 
@@ -27,10 +27,9 @@ export function NavbarAdmin() {
     setDropdownOpen(false);
   };
 
-  const defaultProfilePic = "https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg"; // Default image for profile
-  const profilePic = user?.profile_image
-    ? `${config.profile_image_path}${user.profile_image}`
-    : defaultProfilePic; // Use either the API profile image or the default
+  const defaultProfilePic =
+    "https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg"; // Default image for profile
+  const profilePic = user?.profile_image_url || defaultProfilePic; // Use profile_image_url from API
 
   return (
     <header className="bg-white shadow">
@@ -99,13 +98,20 @@ export function NavbarAdmin() {
               <img src={CartIcon} alt="Cart" className="h-6 w-6" />
             </NavLink>
             <NavLink to="/admin/notifications" className="flex items-center">
-              <img src={NotificationIcon} alt="Notifications" className="h-6 w-6" />
+              <img
+                src={NotificationIcon}
+                alt="Notifications"
+                className="h-6 w-6"
+              />
             </NavLink>
 
             {/* Admin Profile & Logout */}
             {isLoggedIn ? (
               <div className="flex items-center gap-4">
-                <NavLink to="/admin/profile" className="flex items-center text-gray-900">
+                <NavLink
+                  to="/admin/profile"
+                  className="flex items-center text-gray-900"
+                >
                   {/* Display admin profile image */}
                   <img
                     src={profilePic}

@@ -31,7 +31,7 @@ const NewsDetail = () => {
 
   const fetchNewsDetail = async () => {
     try {
-      const response = await request(`posts/${id}`, "get");
+      const response = await request(`news/posts/${id}`, "get");
       setNewsPost(response.post || response.data || response);
 
       // Fetch related posts from the same category
@@ -57,7 +57,10 @@ const NewsDetail = () => {
 
   const fetchRelatedPosts = async (categoryId) => {
     try {
-      const response = await request(`posts?category_id=${categoryId}`, "get");
+      const response = await request(
+        `news/posts?category_id=${categoryId}`,
+        "get"
+      );
       const posts = response.posts || response.data || response || [];
       // Exclude current post and limit to 3
       setRelatedPosts(
@@ -102,6 +105,27 @@ const NewsDetail = () => {
       console.error("Error toggling saved news:", error);
       toast.error("Failed to save news");
     }
+  };
+
+  // Calculate reading time based on word count
+  const calculateReadingTime = (content) => {
+    if (!content) return "1 min read";
+
+    // Strip HTML tags and get plain text
+    const stripHtmlTags = (html) => {
+      if (!html) return "";
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return doc.body.textContent || "";
+    };
+
+    const plainText = stripHtmlTags(content);
+
+    // Average reading speed is 200-250 words per minute
+    const wordsPerMinute = 200;
+    const wordCount = plainText.trim().split(/\s+/).length;
+    const readingTime = Math.ceil(wordCount / wordsPerMinute);
+
+    return `${readingTime} min read`;
   };
 
   const handleShare = async (platform) => {
@@ -226,6 +250,10 @@ const NewsDetail = () => {
             <div className="flex items-center gap-2">
               <FaEye />
               <span>{newsPost.views || 0} views</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>📖</span>
+              <span>{calculateReadingTime(newsPost.content)}</span>
             </div>
           </div>
 

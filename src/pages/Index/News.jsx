@@ -30,7 +30,7 @@ const News = () => {
 
   const fetchNewsPosts = async () => {
     try {
-      const response = await request("posts", "get");
+      const response = await request("news/posts", "get");
       setNewsPosts(response.posts || response.data || response || []);
     } catch (error) {
       console.error("Error fetching news posts:", error);
@@ -42,7 +42,7 @@ const News = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await request("categories", "get");
+      const response = await request("news/categories", "get");
       setCategories(response.categories || response.data || response || []);
     } catch (error) {
       console.error("Error fetching categories:", error);
@@ -128,6 +128,21 @@ const News = () => {
     if (!html) return "";
     const doc = new DOMParser().parseFromString(html, "text/html");
     return doc.body.textContent || "";
+  };
+
+  // Calculate reading time based on word count
+  const calculateReadingTime = (content) => {
+    if (!content) return "1 min read";
+
+    // Strip HTML tags and get plain text
+    const plainText = stripHtmlTags(content);
+
+    // Average reading speed is 200-250 words per minute
+    const wordsPerMinute = 200;
+    const wordCount = plainText.trim().split(/\s+/).length;
+    const readingTime = Math.ceil(wordCount / wordsPerMinute);
+
+    return `${readingTime} min read`;
   };
 
   if (loading) {
@@ -336,6 +351,9 @@ const News = () => {
                       <span className="flex items-center gap-1">
                         <FaEye />
                         {post.views || 0}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        📖 {calculateReadingTime(post.content)}
                       </span>
                     </div>
                   </div>

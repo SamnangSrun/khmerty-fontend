@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { request } from "../../utils/request";
 import { toast } from "react-toastify";
+import { User, Trash2, Users, UserCheck, UserX } from "lucide-react";
 import {
   FaEdit,
   FaTrash,
@@ -41,7 +42,10 @@ const UserManagement = () => {
       if (filters.role) params.append("role", filters.role);
 
       const response = await request(`admin/users?${params}`, "get");
-      setUsers(response.data || response);
+      console.log("Users response:", response); // Debug
+      const usersData = response.data || response.users || response;
+      console.log("Users data:", usersData); // Debug
+      setUsers(usersData);
     } catch (error) {
       console.error("Error fetching users:", error);
       toast.error("Failed to load users");
@@ -91,7 +95,7 @@ const UserManagement = () => {
   };
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6 bg-white dark:bg-[#121212] min-h-screen">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
@@ -235,7 +239,7 @@ const UserManagement = () => {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       Joined
                     </th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <th className="px-6 py-3   text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       Actions
                     </th>
                   </tr>
@@ -252,13 +256,46 @@ const UserManagement = () => {
                             <img
                               src={user.profile_image_url}
                               alt={user.name}
-                              className="w-10 h-10 rounded-full object-cover"
+                              className="w-10 h-10 rounded-full object-cover border-2 border-gray-200 dark:border-gray-600"
+                              onError={(e) => {
+                                console.error(
+                                  "Image load error for user:",
+                                  user.name,
+                                  user.profile_image_url
+                                );
+                                e.target.onerror = null; // Prevent infinite loop
+                                e.target.style.display = "none";
+                                e.target.parentElement
+                                  .querySelector(".fallback-avatar")
+                                  ?.style.setProperty(
+                                    "display",
+                                    "flex",
+                                    "important"
+                                  );
+                              }}
+                              onLoad={() => {
+                                console.log(
+                                  "Image loaded successfully:",
+                                  user.profile_image_url
+                                );
+                              }}
                             />
-                          ) : (
-                            <div className="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
+                          ) : null}
+                          <div
+                            className={`fallback-avatar w-10 h-10 rounded-full flex items-center justify-center ${
+                              user.profile_image_url
+                                ? "hidden bg-gradient-to-br from-blue-500 to-purple-600"
+                                : "bg-gray-300 dark:bg-gray-600"
+                            }`}
+                          >
+                            {user.profile_image_url ? (
+                              <span className="text-white font-bold text-lg">
+                                {user.name?.charAt(0).toUpperCase()}
+                              </span>
+                            ) : (
                               <FaUser className="text-gray-600 dark:text-gray-300" />
-                            </div>
-                          )}
+                            )}
+                          </div>
                           <span className="text-sm font-medium text-gray-900 dark:text-white">
                             {user.name}
                           </span>
@@ -287,26 +324,29 @@ const UserManagement = () => {
                       </td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          {/* Change Role */}
-                          <select
-                            value={user.role}
-                            onChange={(e) =>
-                              handleRoleChange(user.id, e.target.value)
-                            }
-                            className="text-xs px-2 py-1 border border-gray-300 dark:border-[#3a3a3a] rounded bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white"
-                          >
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                          </select>
-
                           {/* Delete */}
                           <button
                             onClick={() => handleDeleteUser(user.id, user.name)}
                             className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
                             title="Delete user"
                           >
-                            <FaTrash size={16} />
+                            <Trash2 size={16} />
                           </button>
+
+                          {/* Change Role */}
+                          <select
+                            value={user.role}
+                            onChange={(e) =>
+                              handleRoleChange(user.id, e.target.value)
+                            }
+                            className="text-xs px-3 py-2 rounded-full border border-gray-300 dark:border-gray-700
+                                      bg-white dark:bg-[#1f1f1f] text-gray-800 dark:text-gray-100
+                                      focus:ring-2 focus:ring-green-500 focus:border-green-500
+                                      transition  duration-200 cursor-pointer shadow-sm hover:shadow-md"
+                          >
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                          </select>
                         </div>
                       </td>
                     </tr>

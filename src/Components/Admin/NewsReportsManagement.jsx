@@ -103,7 +103,7 @@ const NewsReportsManagement = () => {
   };
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6 bg-white dark:bg-[#121212] min-h-screen">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">

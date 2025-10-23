@@ -2,9 +2,11 @@ import React, { useState, useEffect } from "react";
 import { request } from "../../utils/request";
 import { toast } from "react-toastify";
 import { FaBell, FaTimes, FaPaperPlane } from "react-icons/fa";
+import { Bell, BellOff, BellRing, Send, ArrowLeft } from "lucide-react";
 
 const NotificationManagement = () => {
   const [users, setUsers] = useState([]);
+  const [sentNotifications, setSentNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
@@ -17,6 +19,7 @@ const NotificationManagement = () => {
 
   useEffect(() => {
     fetchUsers();
+    fetchSentNotifications();
   }, []);
 
   const fetchUsers = async () => {
@@ -29,6 +32,21 @@ const NotificationManagement = () => {
       console.error("Error fetching users:", error);
       setUsers([]); // Set to empty array on error
       toast.error("Failed to load users");
+    }
+  };
+
+  const fetchSentNotifications = async () => {
+    try {
+      const response = await request("admin/notifications/sent", "get");
+      const notificationsData =
+        response.notifications || response.data || response;
+      setSentNotifications(
+        Array.isArray(notificationsData) ? notificationsData : []
+      );
+    } catch (error) {
+      console.error("Error fetching sent notifications:", error);
+      setSentNotifications([]);
+      // Don't show error toast here as it might not be critical
     }
   };
 
@@ -59,6 +77,7 @@ const NotificationManagement = () => {
       toast.success(response.message || "Notification sent successfully");
       setShowModal(false);
       resetForm();
+      fetchSentNotifications(); // Refresh the sent notifications list
     } catch (error) {
       console.error("Error sending notification:", error);
       toast.error(
@@ -84,7 +103,7 @@ const NotificationManagement = () => {
   };
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6  dark:bg-[#121212] min-h-screen">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
@@ -98,16 +117,16 @@ const NotificationManagement = () => {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2  text-black border border-black  px-6 py-3 rounded-lg hover:bg-[#1D3E69] hover:text-white transition-colors"
           >
-            <FaBell /> New Notification
+            <BellRing /> New Notification
           </button>
         </div>
 
         {/* Info Card */}
         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-6">
           <div className="flex gap-3">
-            <FaBell className="text-blue-600 dark:text-blue-400 text-xl flex-shrink-0 mt-1" />
+            <BellRing className="text-blue-600 dark:text-blue-400 text-xl flex-shrink-0 mt-1" />
             <div>
               <h3 className="text-blue-900 dark:text-blue-200 font-semibold mb-2">
                 How to use notifications
@@ -164,6 +183,76 @@ const NotificationManagement = () => {
             </div>
           </div>
         </div>
+
+        {/* Sent Notifications History */}
+        <div className="mt-8 bg-white dark:bg-[#2a2a2a] rounded-lg shadow-md border border-gray-200 dark:border-[#3a3a3a] p-6">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <Send className="text-blue-600" />
+            Sent Notifications History
+          </h2>
+
+          {sentNotifications.length === 0 ? (
+            <div className="text-center py-12">
+              <BellOff className="mx-auto text-gray-400 mb-3" size={48} />
+              <p className="text-gray-500 dark:text-gray-400">
+                No notifications sent yet
+              </p>
+              <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
+                Your sent notifications will appear here
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {sentNotifications.map((notification) => (
+                <div
+                  key={notification.id}
+                  className="border border-gray-200 dark:border-[#3a3a3a] rounded-lg p-4 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span
+                          className={`px-2 py-1 text-xs font-semibold rounded ${
+                            notification.type === "info"
+                              ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
+                              : notification.type === "success"
+                              ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                              : notification.type === "warning"
+                              ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300"
+                              : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                          }`}
+                        >
+                          {notification.type.toUpperCase()}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                          {new Date(notification.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                      <p className="text-gray-900 dark:text-white font-medium mb-2">
+                        {notification.message}
+                      </p>
+                      <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+                        <span className="flex items-center gap-1">
+                          <BellRing size={14} />
+                          {notification.sent_to_all ? (
+                            <span className="font-semibold text-blue-600 dark:text-blue-400">
+                              Sent to All Users
+                            </span>
+                          ) : (
+                            <span>
+                              Sent to: {notification.user?.name || "User"} (
+                              {notification.user?.email || "N/A"})
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Modal */}
@@ -176,9 +265,14 @@ const NotificationManagement = () => {
               </h2>
               <button
                 onClick={closeModal}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                className="flex items-center gap-2 rounded-full border border-gray-800 
+                               text-gray-800 dark:text-white px-4 py-2 font-medium
+                               hover:bg-[#1D3E69] hover:text-white dark:hover:bg-[#1D3E69]
+                               focus:outline-none focus:ring-2 focus:ring-[#1D3E69]
+                               transition-all duration-200"
               >
-                <FaTimes size={24} />
+                <ArrowLeft size={18} />
+                Back
               </button>
             </div>
 
@@ -283,19 +377,19 @@ const NotificationManagement = () => {
               {/* Buttons */}
               <div className="flex gap-3 pt-4">
                 <button
-                  type="submit"
-                  disabled={loading}
-                  className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
-                >
-                  <FaPaperPlane />
-                  {loading ? "Sending..." : "Send Notification"}
-                </button>
-                <button
                   type="button"
                   onClick={closeModal}
-                  className="flex-1 bg-gray-300 dark:bg-[#3a3a3a] text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 dark:hover:bg-[#4a4a4a] transition-colors font-medium"
+                  className="flex-1 border border-black  dark:bg-[#3a3a3a] text-black dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 hover:text-white dark:hover:bg-[#4a4a4a] transition-colors font-medium"
                 >
                   Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-1 flex items-center justify-center gap-2 bg-[#1D3E69] text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                >
+                  <Send />
+                  {loading ? "Sending..." : "Send Notification"}
                 </button>
               </div>
             </form>

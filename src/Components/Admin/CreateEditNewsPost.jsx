@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { request } from "../../utils/request";
 import { config } from "../../utils/config";
 import { toast } from "react-toastify";
+import { Newspaper,Edit3, Eye,ArrowLeft,ArrowUp,ArrowDown ,Save, CheckCircle, Trash2 ,Plus, FileText, Image } from "lucide-react";
 import {
   FaPlus,
   FaTimes,
@@ -232,10 +233,10 @@ const CreateEditNewsPost = () => {
   const renderBlock = (block, index) => {
     if (block.type === "text") {
       return (
-        <div className="bg-white dark:bg-[#2a2a2a] p-4 rounded-lg border-2 border-gray-200 dark:border-[#3a3a3a]">
+        <div className="bg-white dark:bg-[#121212] p-4 rounded-lg border-2 border-gray-200 dark:border-[#3a3a3a]">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-              <FaAlignLeft />
+              <Newspaper />
               <span className="text-sm font-medium">Text Content</span>
             </div>
             <div className="flex items-center gap-2">
@@ -245,7 +246,7 @@ const CreateEditNewsPost = () => {
                 disabled={index === 0}
                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 disabled:opacity-30"
               >
-                <FaArrowUp />
+                <ArrowUp />
               </button>
               <button
                 type="button"
@@ -253,14 +254,14 @@ const CreateEditNewsPost = () => {
                 disabled={index === contentBlocks.length - 1}
                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 disabled:opacity-30"
               >
-                <FaArrowDown />
+                <ArrowDown />
               </button>
               <button
                 type="button"
                 onClick={() => deleteBlock(block.id)}
                 className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
               >
-                <FaTrash />
+                <Trash2 />
               </button>
             </div>
           </div>
@@ -280,7 +281,7 @@ const CreateEditNewsPost = () => {
         <div className="bg-white dark:bg-[#2a2a2a] p-4 rounded-lg border-2 border-gray-200 dark:border-[#3a3a3a]">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-              <FaImage />
+              <Image />
               <span className="text-sm font-medium">Image</span>
             </div>
             <div className="flex items-center gap-2">
@@ -290,7 +291,7 @@ const CreateEditNewsPost = () => {
                 disabled={index === 0}
                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 disabled:opacity-30"
               >
-                <FaArrowUp />
+                <ArrowUp />
               </button>
               <button
                 type="button"
@@ -298,14 +299,14 @@ const CreateEditNewsPost = () => {
                 disabled={index === contentBlocks.length - 1}
                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 disabled:opacity-30"
               >
-                <FaArrowDown />
+                <ArrowDown />
               </button>
               <button
                 type="button"
                 onClick={() => deleteBlock(block.id)}
                 className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
               >
-                <FaTrash />
+                <Trash2 />
               </button>
             </div>
           </div>
@@ -342,7 +343,7 @@ const CreateEditNewsPost = () => {
             </div>
           ) : (
             <label className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-gray-300 dark:border-[#3a3a3a] rounded-lg cursor-pointer hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
-              <FaImage size={48} className="text-gray-400 mb-2" />
+              <Image size={48} className="text-gray-400 mb-2" />
               <span className="text-gray-600 dark:text-gray-400">
                 Click to upload image
               </span>
@@ -375,7 +376,7 @@ const CreateEditNewsPost = () => {
 
   if (previewMode) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#1a1a1a] p-6">
+      <div className="min-h-screen bg-white dark:bg-[#121212] p-6">
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -442,19 +443,24 @@ const CreateEditNewsPost = () => {
   }
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6  dark:bg-[#121212] min-h-screen">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
             {isEditMode ? "Edit News Post" : "Create News Post"}
           </h1>
-          <button
-            onClick={() => navigate("/admin/news-posts")}
-            className="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
-          >
-            <FaTimes size={24} />
-          </button>
+             <button
+      onClick={() => navigate("/admin/news-posts")}
+      className="flex items-center gap-2 rounded-full border border-gray-800 
+                 text-gray-800 dark:text-white px-4 py-2 font-medium
+                 hover:bg-[#1D3E69] hover:text-white dark:hover:bg-[#1D3E69]
+                 focus:outline-none focus:ring-2 focus:ring-[#1D3E69]
+                 transition-all duration-200"
+    >
+      <ArrowLeft size={18} />
+      Back
+    </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -544,16 +550,16 @@ const CreateEditNewsPost = () => {
                 <button
                   type="button"
                   onClick={addTextBlock}
-                  className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm"
+                  className="flex items-center gap-2 border border-black   text-black px-4 py-2 rounded-lg hover:bg-blue-800 hover:text-white text-sm"
                 >
-                  <FaAlignLeft /> Add Text
+                  <FileText /> Add Text
                 </button>
                 <button
                   type="button"
                   onClick={addImageBlock}
-                  className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 text-sm"
+                  className="flex items-center gap-2 border border-black text-black px-4 py-2 rounded-lg hover:bg-green-500 hover:text-white text-sm"
                 >
-                  <FaImage /> Add Image
+                  <Image /> Add Image
                 </button>
               </div>
             </div>
@@ -570,24 +576,24 @@ const CreateEditNewsPost = () => {
             <button
               type="button"
               onClick={() => setPreviewMode(true)}
-              className="flex items-center gap-2 bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors"
+              className="flex items-center gap-2 border-black border hover:text-white text-black px-6 py-3 rounded-lg hover:bg-gray-500 transition-colors"
             >
-              <FaEye /> Preview
+              <Eye /> Preview
             </button>
             <button
               type="button"
               onClick={(e) => handleSubmit(e, "draft")}
               disabled={loading}
-              className="flex items-center gap-2 bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 transition-colors disabled:opacity-50"
             >
-              <FaSave /> Save as Draft
+              <Save /> Save as Draft
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 hover:text-white transition-colors disabled:opacity-50"
             >
-              <FaSave />{" "}
+              <CheckCircle />{" "}
               {loading
                 ? "Saving..."
                 : isEditMode

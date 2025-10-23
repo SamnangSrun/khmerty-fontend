@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { profileStore } from "../../store/Pfile_store";
 import { config } from "../../utils/config";
 import { request } from "../../utils/request";
@@ -59,12 +59,20 @@ export function NavbarComponents() {
         }
         const backendRole = getRoleString(res.user.role);
 
-        console.log("[Navbar] Backend role:", backendRole, "Current role:", currentRole);
+        console.log(
+          "[Navbar] Backend role:",
+          backendRole,
+          "Current role:",
+          currentRole
+        );
 
         if (backendRole && backendRole !== currentRole) {
           console.log("[Navbar] Role changed, updating user store...");
           funSetUser(res.user);
-          setAlert({ message: `Role updated to ${backendRole}`, type: "success" });
+          setAlert({
+            message: `Role updated to ${backendRole}`,
+            type: "success",
+          });
         }
       } catch (error) {
         console.error("[Navbar] Error polling user/me:", error);
@@ -138,9 +146,7 @@ export function NavbarComponents() {
 
   const defaultProfilePic =
     "https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg";
-  const profilePic = user?.profile_image
-    ? `${config.profile_image_path}${user.profile_image}?t=${new Date().getTime()}`
-    : defaultProfilePic;
+  const profilePic = user?.profile_image_url || defaultProfilePic;
 
   return (
     <>
@@ -178,7 +184,10 @@ export function NavbarComponents() {
                     <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full capitalize">
                       {currentRole}
                     </span>
-                    <FontAwesomeIcon icon={faChevronDown} className="ml-1 text-sm" />
+                    <FontAwesomeIcon
+                      icon={faChevronDown}
+                      className="ml-1 text-sm"
+                    />
                   </button>
 
                   {profileDropdownOpen && (

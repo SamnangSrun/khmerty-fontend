@@ -75,16 +75,12 @@ export function NavbarComponents() {
   ];
 
   useEffect(() => {
-    if (user?.profile_image) {
-      setProfilePic(
-        `${config.profile_image_path}${
-          user.profile_image
-        }?${new Date().getTime()}`
-      );
+    if (user?.profile_image_url) {
+      setProfilePic(user.profile_image_url);
     } else {
       setProfilePic(defaultProfilePic);
     }
-  }, [user?.profile_image]);
+  }, [user?.profile_image_url]);
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -312,7 +308,7 @@ export function NavbarComponents() {
   return (
     <>
       <ToastContainer />
-      <header className="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-40">
+      <header className="bg-white dark:bg-[#121212] shadow-sm sticky top-0 z-40">
         <div className="mx-auto max-w-7xl  sm:px-6 ">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center">

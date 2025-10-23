@@ -3,6 +3,7 @@ import { request } from "../../utils/request";
 import { config } from "../../utils/config";
 import { toast } from "react-toastify";
 import { FaEdit, FaTrash, FaPlus, FaTimes } from "react-icons/fa";
+import { Newspaper,Edit3, Eye,ChevronRight  , Trash2 ,ArrowLeft } from "lucide-react";
 
 const NewsCategoryManagement = () => {
   const [categories, setCategories] = useState([]);
@@ -132,7 +133,7 @@ const NewsCategoryManagement = () => {
   };
 
   return (
-    <div className="p-6 bg-white dark:bg-[#1a1a1a] min-h-screen">
+    <div className="p-6  dark:bg-[#121212] min-h-screen">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
@@ -141,9 +142,13 @@ const NewsCategoryManagement = () => {
           </h1>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            className=" flex items-center gap-2 rounded-full border border-gray-800 
+                 text-gray-800 dark:text-white px-4 py-2 font-medium
+                 hover:bg-[#1D3E69] hover:text-white dark:hover:bg-[#1D3E69]
+                 focus:outline-none focus:ring-2 focus:ring-[#1D3E69]
+                 transition-all duration-200"
           >
-            <FaPlus /> Add Category
+            Add Category
           </button>
         </div>
 
@@ -196,15 +201,15 @@ const NewsCategoryManagement = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleEdit(category)}
-                    className="flex-1 bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-200 px-3 py-2 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-blue-100 text-blue-600 dark:text-blue-600  px-3 py-2 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-200 transition-colors flex items-center justify-center gap-2"
                   >
-                    <FaEdit /> Edit
+                    <Edit3 /> Edit
                   </button>
                   <button
                     onClick={() => handleDelete(category.id)}
-                    className="flex-1 bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-200 px-3 py-2 rounded-lg hover:bg-red-200 dark:hover:bg-red-800 transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-red-100 text-red-600 dark:text-red-600  px-3 py-2 rounded-lg hover:bg-red-200  transition-colors flex items-center justify-center gap-2"
                   >
-                    <FaTrash /> Delete
+                    <Trash2 /> Delete
                   </button>
                 </div>
               </div>
@@ -221,12 +226,6 @@ const NewsCategoryManagement = () => {
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {editingCategory ? "Edit Category" : "Add Category"}
               </h2>
-              <button
-                onClick={closeModal}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-              >
-                <FaTimes size={24} />
-              </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -241,7 +240,7 @@ const NewsCategoryManagement = () => {
                   onChange={handleInputChange}
                   required
                   className="w-full px-4 py-2 border border-gray-300 dark:border-[#3a3a3a] rounded-lg bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="e.g., Technology, Sports, Politics"
+                 
                 />
               </div>
 
@@ -255,7 +254,7 @@ const NewsCategoryManagement = () => {
                   value={formData.url}
                   onChange={handleInputChange}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-[#3a3a3a] rounded-lg bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="e.g., technology (auto-generated if empty)"
+                 
                 />
               </div>
 
@@ -269,7 +268,7 @@ const NewsCategoryManagement = () => {
                   onChange={handleInputChange}
                   rows="3"
                   className="w-full px-4 py-2 border border-gray-300 dark:border-[#3a3a3a] rounded-lg bg-white dark:bg-[#1a1a1a] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="Brief description of the category"
+                  
                 />
               </div>
 
@@ -300,7 +299,7 @@ const NewsCategoryManagement = () => {
                   name="is_active"
                   checked={formData.is_active}
                   onChange={handleInputChange}
-                  className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-5 h-5 rounded-full text-blue-600 border-gray-300  focus:ring-blue-500"
                 />
                 <label className="ml-2 text-gray-700 dark:text-gray-300">
                   Active (visible to users)
@@ -309,9 +308,16 @@ const NewsCategoryManagement = () => {
 
               <div className="flex gap-3 pt-4">
                 <button
+                  type="button"
+                  onClick={closeModal}
+                  className="flex-1  dark:bg-[#3a3a3a] border dark:border-none border-black text-black dark:text-gray-300  px-6 py-3 rounded-lg hover:bg-gray-300 hover:text-white dark:hover:bg-[#4a4a4a] transition-colors font-medium"
+                >
+                  Back
+                </button>
+                <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                  className="flex-1 bg-[#1D3E69] text-white px-6 py-3 rounded-lg hover:bg-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                 >
                   {loading
                     ? "Saving..."
@@ -319,13 +325,7 @@ const NewsCategoryManagement = () => {
                     ? "Update Category"
                     : "Create Category"}
                 </button>
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="flex-1 bg-gray-300 dark:bg-[#3a3a3a] text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 dark:hover:bg-[#4a4a4a] transition-colors font-medium"
-                >
-                  Cancel
-                </button>
+                
               </div>
             </form>
           </div>
